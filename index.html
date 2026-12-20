@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SortirLab · Menara Hanoi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="#simulasi" class="brand"><span class="logo" data-icon="box"></span>Sortir<span>Lab</span></a>
+  <nav><a href="#simulasi" class="active" id="navSim"><i data-icon="layers"></i>Simulasi</a><a id="navData" href="#performa"><i data-icon="chart"></i>Perbandingan</a></nav>
+  <button id="help" class="outline"><i data-icon="book"></i>Panduan</button>
+</div></header>
+<main class="wrap">
+<section id="simulasi">
+  <h1>Simulasi Menara Hanoi</h1>
+  <p class="intro">Pindahkan tumpukan paket dari area A ke C dengan bantuan area B.</p>
+  <div class="grid">
+    <article class="panel scene">
+      <div class="row sceneTitle"><h2><i data-icon="warehouse"></i>Area sortir</h2><span id="status" role="status">Siap</span></div>
+      <div class="floor">
+        <svg id="stage" role="img" aria-label="Tiga konveyor untuk pemindahan paket" viewBox="0 0 750 260" preserveAspectRatio="xMidYMax meet"></svg>
+        <div class="stations"><div><b>A</b>Penerimaan</div><div><b>B</b>Sementara</div><div><b>C</b>Pengiriman</div></div>
+      </div>
+      <div class="timeline">
+        <div class="row"><span id="counter"></span>
+          <div class="controls"><button id="prev" title="Langkah sebelumnya" aria-label="Langkah sebelumnya" data-icon="prev"></button><button id="next" title="Langkah berikutnya" aria-label="Langkah berikutnya" data-icon="next"></button><button id="finish" title="Ke langkah terakhir" aria-label="Ke langkah terakhir" data-icon="end"></button></div>
+        </div>
+        <input type="range" min="0" value="0" id="seek" aria-label="Pilih langkah">
+        <div id="detail"></div>
+      </div>
+    </article>
+    <aside class="panel settings">
+      <h2><i data-icon="settings"></i>Pengaturan</h2>
+      <div class="field">
+        <div class="row"><label for="n">Jumlah paket (n)</label><span class="sub">1–10 paket</span></div>
+        <div class="stepper"><button id="minus" aria-label="Kurangi paket" data-icon="minus"></button><input type="number" id="n" min="1" max="10" value="5" required><button id="plus" aria-label="Tambah paket" data-icon="plus"></button></div>
+      </div>
+      <div class="field"><div id="algorithm">Algoritma</div>
+        <div class="choices" id="methods" role="group" aria-labelledby="algorithm">
+          <button data-method="iteratif" aria-pressed="true"><i data-icon="repeat"></i>Iteratif</button><button data-method="rekursif" aria-pressed="false"><i data-icon="tree"></i>Rekursif</button>
+        </div>
+      </div>
+      <div class="field"><div id="velocity">Kecepatan animasi</div>
+        <div class="choices" id="speeds" role="group" aria-labelledby="velocity"><button data-speed="0.5">0,5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div>
+      </div>
+      <div class="actions"><button class="primary" id="start"></button><button id="reset" class="outline" aria-label="Ulang dari awal" title="Ulang dari awal" data-icon="reset"></button></div>
+    </aside>
+  </div>
+</section>
+<section id="performa">
+  <div class="row sectionTop"><div><h2>Perbandingan waktu eksekusi</h2>
+    <p class="intro">Median dari 9 pengukuran per ukuran input, tanpa animasi.</p></div>
+    <div class="benchActions"><label for="limit">Maks. n</label><input type="number" min="2" max="20" id="limit" value="20" required>
+      <button id="run" class="primary"><i data-icon="timer"></i>Uji ulang</button>
+      <button class="outline" id="export"><i data-icon="download"></i>CSV</button>
+    </div>
+  </div>
+  <div id="source" role="status"></div>
+  <div class="graphs">
+    <article class="panel graph">
+      <div class="row"><h3>Grafik waktu (ms)</h3><select aria-label="Skala grafik" id="scale"><option value="log">Logaritmik</option><option value="lin">Linear</option></select></div>
+      <div class="legend"><span>Iteratif</span><span>Rekursif</span></div>
+      <div id="plot"></div><p class="xlabel">Jumlah paket (n)</p>
+      <div id="caption"></div>
+    </article>
+    <article class="panel table">
+      <div class="row"><h3>Hasil pengujian</h3><span class="sub">Milidetik (ms)</span></div>
+      <div class="scroll" tabindex="0" aria-label="Tabel waktu eksekusi"><table><thead><tr><th>n</th><th>Langkah</th><th>Iteratif</th><th>Rekursif</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </article>
+  </div>
+  <div class="panel summary"><h3>Analisis hasil</h3><p id="result"></p>
+    <details><summary>Bagaimana waktu dihitung?</summary>
+      <p>Kedua algoritma memulai setiap penyelesaian dengan susunan yang sama. Waktu mencakup penyiapan rak, pemindahan, dan pemeriksaan hasil. Pembuatan grafik, pencatatan riwayat langkah, dan animasi tidak ikut diukur.</p>
+      <p>Setelah pemanasan, setiap putaran menjalankan kedua metode secara bergantian. Untuk input kecil, program mengulang penyelesaian hingga mencapai minimal 262.144 perpindahan per sampel, lalu membagi durasi dengan jumlah penyelesaian. Tabel menampilkan median sembilan sampel. Hasil bisa berubah sesuai perangkat dan beban sistem.</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer class="wrap">SortirLab &nbsp;·&nbsp; Analisis Kompleksitas Algoritma</footer>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Panduan simulasi</h2><button id="close" aria-label="Tutup" data-icon="close"></button></div>
+  <p>Paket nomor 1 paling kecil. Pindahkan satu paket teratas setiap langkah. Paket besar tidak boleh ditaruh di atas paket kecil.</p>
+  <h3>Coba dengan 3 paket</h3>
+  <p>Pilih 3 paket dan tekan “Mulai simulasi”. Paket pertama berpindah dari A ke C. Setelah 7 langkah, ketiganya tersusun di C. Geser bilah langkah untuk meninjau posisi tertentu.</p>
+  <h3>Iteratif dan rekursif</h3><p>Iteratif mengulang tiga pasangan area dan memilih arah yang sah. Rekursif memindahkan n − 1 paket ke area bantu, memindahkan paket terbesar, lalu menyusun sisanya di atasnya. Urutan geraknya sama untuk kedua implementasi.</p>
+  <h3>Bandingkan waktu</h3><p>Pilih batas 2–20 di bagian Perbandingan lalu tekan “Uji ulang”. Kedua algoritma diuji dari 1 sampai batas itu, apa pun pilihan animasinya. Skala logaritmik memudahkan pembacaan hasil kecil. Pilih linear untuk melihat pertumbuhan waktu secara langsung.</p>
+</dialog>
+<script src="hanoi.js"></script><script src="data/hasil.js"></script><script src="app.js"></script>
+</body></html>
